@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>АИС «Путь возможностей» V3 — карта и ТОПы по муниципалитетам</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- SheetJS для Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-title">
+      <h1>АИС «Путь возможностей» V3</h1>
+      <p>Карта Московской области и ТОПы по муниципалитетам (NEET / учится / работает)</p>
+    </div>
+    <div class="top-controls">
+      <label class="file-label">
+        Загрузить Excel-шаблоны
+        <input id="fileInput" type="file" multiple accept=".xlsx,.xls" />
+      </label>
+      <button id="clearDataBtn" class="btn-secondary">Очистить данные</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-section">
+      <div id="map" class="map-panel"></div>
+    </section>
+
+    <section class="side-section">
+      <div class="panel">
+        <h2>Краткие показатели</h2>
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-label">Всего выпускников</div>
+            <div class="metric-value" id="metricTotal">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Учится</div>
+            <div class="metric-value" id="metricStudy">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Работает</div>
+            <div class="metric-value" id="metricWork">0</div>
+          </div>
+          <div class="metric-card alert">
+            <div class="metric-label">NEET (не учится и не работает)</div>
+            <div class="metric-value" id="metricNeet">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>ТОП-5 муниципалитетов по доле NEET</h2>
+        <ol id="topNeetList" class="top-list"></ol>
+      </div>
+
+      <div class="panel">
+        <h2>ТОП-5 по доле обучающихся</h2>
+        <ol id="topStudyList" class="top-list"></ol>
+      </div>
+
+      <div class="panel">
+        <h2>ТОП-5 по доле трудоустроенных</h2>
+        <ol id="topWorkList" class="top-list"></ol>
+      </div>
+
+      <div class="panel small">
+        <h2>Справка</h2>
+        <p class="hint">
+          Загрузите один или несколько файлов в формате мастер-шаблона
+          (муниципальные / региональные своды). Для каждого муниципалитета
+          считается доля NEET, доля обучающихся и доля трудоустроенных.
+          На карте округа окрашиваются по доле NEET, ниже выводятся ТОПы.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
